@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>地下站点智慧通风节能管控平台</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- ==================== 登录 / 注册 ==================== -->
+  <section id="authView" class="auth">
+    <div class="auth-bg"></div>
+    <div class="auth-shade"></div>
+    <canvas id="authCanvas" class="auth-canvas"></canvas>
+
+    <div class="auth-inner">
+      <div class="auth-brand">
+        <div class="auth-logo">
+          <span class="logo-mark" id="authLogo"></span>
+          <div class="logo-copy">
+            <strong>地下站点智慧通风节能管控平台</strong>
+            <small>SMART VENTILATION &amp; ENERGY CONTROL PLATFORM</small>
+          </div>
+        </div>
+
+        <h1>以空气质量达标为前提<br><span>构建通风节能管控闭环</span></h1>
+        <p class="auth-lead">面向地下车站，将数据管理、空气质量分析、客流暴露评估、通风能效诊断、智能节能优化与节能减排评价串联为完整业务链路，支撑运行分析与辅助决策。</p>
+
+        <ul class="auth-points">
+          <li><i>01</i><div><strong>综合管控总览</strong><span>多站点运行状态、核心指标与异常提醒</span></div></li>
+          <li><i>02</i><div><strong>数据中心</strong><span>多源数据导入、质量校验、站点与设备档案</span></div></li>
+          <li><i>03</i><div><strong>空气质量分析</strong><span>PM₂.₅、CO₂、TVOC 等多污染物监测与达标评价</span></div></li>
+          <li><i>04</i><div><strong>客流暴露评估</strong><span>客流密度、停留时间与四维风险评分</span></div></li>
+          <li><i>05</i><div><strong>通风能效诊断</strong><span>风量、功率、能耗与运行错配识别</span></div></li>
+          <li><i>06</i><div><strong>智能节能优化</strong><span>按需通风、措施组合模拟与方案 A/B 对比</span></div></li>
+          <li><i>07</i><div><strong>节能减排评价</strong><span>节电、费用、减碳与投资回收期核算</span></div></li>
+        </ul>
+
+        <div class="auth-stats">
+          <div><strong>6</strong><span>接入站点（模拟）</span></div>
+          <div><strong>30</strong><span>通风空调设备</span></div>
+          <div><strong>7</strong><span>业务功能模块</span></div>
+          <div><strong>8</strong><span>文献与标准支撑</span></div>
+        </div>
+
+        <div class="auth-ref">
+          <span>界面组织参考</span>
+          <a href="https://thingsboard.io/" target="_blank" rel="noopener">ThingsBoard</a>
+          <em>·</em>
+          <a href="https://www.siemens.com/global/en/products/buildings/automation/desigo/desigo-cc.html" target="_blank" rel="noopener">Siemens Desigo CC</a>
+        </div>
+      </div>
+
+      <div class="auth-panel">
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <button class="auth-tab active" data-authtab="login" type="button">账号登录</button>
+            <button class="auth-tab" data-authtab="register" type="button">注册账号</button>
+            <span class="auth-tab-ink" id="authInk"></span>
+          </div>
+
+          <!-- 登录 -->
+          <form id="loginForm" class="auth-form" novalidate>
+            <div class="field">
+              <label for="loginUser">用户名</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+                <input id="loginUser" name="loginUser" type="text" autocomplete="username" placeholder="请输入用户名" maxlength="20">
+              </div>
+            </div>
+            <div class="field">
+              <label for="loginPass">密码</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input id="loginPass" name="loginPass" type="password" autocomplete="current-password" placeholder="请输入密码" maxlength="32">
+                <button type="button" class="eye-btn" id="toggleLoginPass" aria-label="显示或隐藏密码">显示</button>
+              </div>
+            </div>
+            <div class="row-between">
+              <label class="check"><input type="checkbox" id="rememberMe"><span>记住用户名</span></label>
+              <button type="button" class="link-btn" data-authtab="register">没有账号？立即注册</button>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">
+              <span>进入平台</span>
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <div class="auth-msg" id="loginMsg"></div>
+
+            <div class="demo-box">
+              <div class="demo-title">演示账号（点击快速填充）</div>
+              <div class="demo-list">
+                <button type="button" class="demo-item" data-demo="admin">
+                  <span class="demo-role role-admin">管理员</span>
+                  <span class="demo-cred">admin / Admin@2026</span>
+                </button>
+                <button type="button" class="demo-item" data-demo="user">
+                  <span class="demo-role role-user">普通用户</span>
+                  <span class="demo-cred">user / User@2026</span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- 注册 -->
+          <form id="registerForm" class="auth-form hidden" novalidate>
+            <div class="role-pick" id="rolePick">
+              <label class="role-option active">
+                <input type="radio" name="regRole" value="user" checked>
+                <div class="role-body">
+                  <span class="role-ico">
+                    <svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+                  </span>
+                  <strong>普通用户</strong>
+                  <small>查看各模块数据、开展模拟与查询</small>
+                </div>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="regRole" value="admin">
+                <div class="role-body">
+                  <span class="role-ico">
+                    <svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+                  </span>
+                  <strong>管理员</strong>
+                  <small>含数据导入、报警处置与系统管理</small>
+                </div>
+              </label>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="regUser">用户名</label>
+                <div class="input-wrap">
+                  <svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+                  <input id="regUser" type="text" autocomplete="username" placeholder="4—16 位字母或数字" maxlength="16">
+                </div>
+              </div>
+              <div class="field">
+                <label for="regName">姓名 / 昵称</label>
+                <div class="input-wrap">
+                  <svg viewBox="0 0 24 24"><path d="M4 20h16M6 16l9-9 3 3-9 9H6z"/></svg>
+                  <input id="regName" type="text" placeholder="用于显示" maxlength="12">
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="regStation">所属站点</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12A7 7 0 1 0 5 10c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <select id="regStation">
+                  <option value="全线网">全线网</option>
+                  <option value="云栖路站">云栖路站</option>
+                  <option value="江湾广场站">江湾广场站</option>
+                  <option value="科技园站">科技园站</option>
+                  <option value="南湖公园站">南湖公园站</option>
+                  <option value="滨江枢纽站">滨江枢纽站</option>
+                  <option value="新港大道站">新港大道站</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="regPass">密码</label>
+                <div class="input-wrap">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <input id="regPass" type="password" autocomplete="new-password" placeholder="不少于 6 位" maxlength="32">
+                </div>
+              </div>
+              <div class="field">
+                <label for="regPass2">确认密码</label>
+                <div class="input-wrap">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><path d="M9 16l2 2 4-4"/></svg>
+                  <input id="regPass2" type="password" autocomplete="new-password" placeholder="再次输入密码" maxlength="32">
+                </div>
+              </div>
+            </div>
+
+            <div class="field hidden" id="adminCodeField">
+              <label for="regAdminCode">管理员邀请码</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+                <input id="regAdminCode" type="text" placeholder="请输入管理员邀请码" maxlength="24">
+              </div>
+              <small class="field-hint">演示环境邀请码：<b>VENT-ADMIN-2026</b></small>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              <span>注册并进入平台</span>
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <div class="auth-msg" id="regMsg"></div>
+            <p class="auth-note">账号信息仅保存在本机浏览器（localStorage），用于演示角色权限；请勿填写真实密码。</p>
+          </form>
+        </div>
+        <p class="auth-foot">演示环境 · 平台数据为模拟构造，仅用于功能演示 · 平台不直接控制现场设备</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 平台主体 ==================== -->
+  <div id="appView" class="app hidden">
+    <header class="topbar">
+      <div class="brand" id="brandHome" title="返回综合管控总览">
+        <span class="logo-mark" id="appLogo"></span>
+        <div class="logo-copy">
+          <strong>智慧通风节能管控平台</strong>
+          <small>UNDERGROUND STATION · VENTILATION &amp; ENERGY</small>
+        </div>
+      </div>
+
+      <nav class="main-nav" id="mainNav" aria-label="主导航"></nav>
+
+      <div class="top-tools">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+          <input id="globalSearch" type="text" placeholder="搜索站点 / 设备 / 指标" autocomplete="off">
+          <div class="search-drop hidden" id="searchDrop"></div>
+        </div>
+
+        <label class="range-wrap" title="时间选择">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <select id="rangeSelect">
+            <option value="today">今日</option>
+            <option value="week">本周</option>
+            <option value="month">本月</option>
+          </select>
+        </label>
+
+        <button class="tool-btn" data-top="refresh" title="刷新当前页面数据">
+          <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+        </button>
+        <button class="tool-btn" data-top="export" title="导出当前页面数据">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+        </button>
+        <button class="tool-btn" data-top="bell" title="消息中心 · 报警与事件">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+          <span class="badge" id="alarmBadge">0</span>
+        </button>
+        <button class="tool-btn" data-top="reports" title="报告中心">
+          <svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/><path d="M9 13h6M9 17h6"/></svg>
+        </button>
+        <button class="tool-btn" data-top="refs" title="文献支撑与参考平台">
+          <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h13"/><path d="M9 7h6"/></svg>
+        </button>
+        <button class="tool-btn" data-top="admin" title="系统管理（管理员）" id="btnAdmin">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        </button>
+        <button class="user-chip" id="userChip" title="个人中心">
+          <span class="avatar" id="userAvatar">A</span>
+          <span class="user-meta">
+            <strong id="userName">—</strong>
+            <small id="userRole">—</small>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero" id="hero">
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="hero-mask"></div>
+      <svg class="hero-flow" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+        <path class="flow-line f1" d="M-40 60 C 180 10, 320 85, 540 45 S 900 15, 1240 55"/>
+        <path class="flow-line f2" d="M-40 72 C 200 28, 360 92, 580 58 S 940 30, 1240 66"/>
+        <path class="flow-line f3" d="M-40 48 C 170 0, 330 72, 550 34 S 920 4, 1240 42"/>
+      </svg>
+      <div class="hero-inner">
+        <div class="hero-code" id="heroCode">01</div>
+        <div class="hero-copy">
+          <h1 id="heroTitle">综合管控总览</h1>
+          <p id="heroSub">多站点运行总览 · 核心指标 · 异常提醒 · 趋势分析</p>
+        </div>
+        <div class="hero-meta">
+          <span class="meta-pill"><i class="live-dot"></i>系统运行正常</span>
+          <span class="meta-pill" id="heroUpdate">数据更新 --:--:--</span>
+          <span class="meta-pill" id="heroRange">统计口径：今日</span>
+          <button class="btn btn-hero" id="heroFull" title="全屏展示">
+            <svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+            全屏展示
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="toolbar" id="toolbar"></div>
+    <main class="view" id="view"></main>
+
+    <footer class="app-foot">
+      <span>演示环境：站点、设备与监测数据均为按文献公开参数与典型日规律构造的模拟数据，仅用于功能演示，不代表真实监测结果或实际节能成果。</span>
+      <span id="footRight">空气质量约束优先于节能目标 · 平台不直接控制现场风机</span>
+    </footer>
+
+    <div class="alarm-pop hidden" id="alarmPop"></div>
+  </div>
+
+  <div id="toastWrap" class="toast-wrap"></div>
+  <div id="modalRoot"></div>
+  <div id="drawerRoot"></div>
+
+  <script src="assets/vendor/echarts.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/view-dashboard.js"></script>
+  <script src="assets/js/view-data.js"></script>
+  <script src="assets/js/view-air.js"></script>
+  <script src="assets/js/view-exposure.js"></script>
+  <script src="assets/js/view-vent.js"></script>
+  <script src="assets/js/view-optimize.js"></script>
+  <script src="assets/js/view-evaluate.js"></script>
+  <script src="assets/js/view-manage.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
